@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Contact information for VAT-GO business, demo and partnership inquiries. See available channels and message delivery status.">
   <title>Contact Us | VAT-GO</title>
+  <meta property="og:title" content="Contact Us | VAT-GO">
+  <meta property="og:description" content="Contact information for VAT-GO business, demo and partnership inquiries. See available channels and message delivery status.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VAT-GO">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,16 +50,14 @@
             <div><dt>Partnerships and collaboration</dt><dd>Introduce your organization and describe the opportunity.</dd></div>
           </dl>
           <div id="contact-channels">
-            <!-- Replace the channel status with verified domain email and team LinkedIn links. -->
-            <p>Official email and team LinkedIn details are being prepared.</p>
+            <p>Email the team at <a href="mailto:info@vatgo.app">info@vatgo.app</a>.</p>
           </div>
         </div>
-        <!-- Activate delivery here: change method to post and add the owner’s verified Formspree action URL. -->
-        <form class="inquiry-form" id="inquiry-form" method="dialog" aria-labelledby="form-title" aria-describedby="form-guidance">
+        <form class="inquiry-form" id="inquiry-form" action="https://formspree.io/f/xnpdydqw" method="post" aria-labelledby="form-title" aria-describedby="form-guidance">
           <h3 id="form-title">Send an inquiry</h3>
-          <p class="delivery-off delivery-note">Message delivery is awaiting setup. Messages entered here cannot be sent yet.</p>
+          <p>Tell us about your inquiry below, or email <a href="mailto:info@vatgo.app">info@vatgo.app</a> directly.</p>
           <p id="form-guidance">All fields are required except inquiry type. Contact details on submitted inquiries are used to respond to your message.</p>
-          <div class="inquiry-fields">
+          <fieldset class="inquiry-fields" aria-label="Inquiry details">
             <div>
               <label for="full-name">Full Name</label>
               <input id="full-name" name="name" type="text" autocomplete="name" required>
@@ -84,11 +86,49 @@
               <textarea id="message" name="message" rows="5" aria-describedby="message-hint" required></textarea>
               <small id="message-hint">Please leave out tax records, financial statements, identification numbers and passwords.</small>
             </div>
-          </div>
+          </fieldset>
           <div hidden><label for="website-field">Leave this field empty</label><input id="website-field" type="text" name="_gotcha" autocomplete="off" tabindex="-1"></div>
-          <button type="button" class="btn delivery-off" disabled>Delivery unavailable</button>
-          <button type="submit" class="btn btn-ink delivery-on">Send message</button>
+          <button type="submit" class="btn btn-ink">Send message</button>
+          <p id="inquiry-status" role="status" aria-atomic="true"></p>
         </form>
+      </div>
+    </section>
+
+    <section class="section paper" id="team-contact" aria-labelledby="team-contact-title">
+      <div class="wrap">
+        <h2 id="team-contact-title">Connect With Our Team</h2>
+        <div class="chapter-trio">
+          <article class="profile-card">
+            <h3>Mahmoud Albaqaali</h3>
+            <p>Founder</p>
+            <a class="text-link profile-link" href="https://www.linkedin.com/in/mahmood-mohammed-158798416" target="_blank" rel="noopener noreferrer" aria-label="Mahmoud Albaqaali on LinkedIn (opens in a new tab)">LinkedIn</a>
+          </article>
+          <article class="profile-card">
+            <h3>Jaafar Kashkool</h3>
+            <p>Developer</p>
+            <a class="text-link profile-link" href="https://www.linkedin.com/in/jaafar-kashkool-a0883b1ab" target="_blank" rel="noopener noreferrer" aria-label="Jaafar Kashkool on LinkedIn (opens in a new tab)">LinkedIn</a>
+          </article>
+          <article class="profile-card">
+            <h3>S. Sadiq Alkhorjani</h3>
+            <p>UI/UX Designer</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div><p class="eyebrow"><span class="rule"></span>FAQs</p><h2 id="faq-title">Frequently asked questions</h2></div>
+        <div class="faq-list">
+          <details><summary>What is VAT-GO?</summary><p>VAT-GO is a Bahrain-focused FinTech product in development. Its vision is to connect the financial records behind a sale with the documents a customer keeps.</p></details>
+          <details><summary>Who is VAT-GO designed for?</summary><p>The planned experiences serve business owners, consumers and people reviewing VAT information.</p></details>
+          <details><summary>Which business tasks does it aim to simplify?</summary><p>The business portal is designed around invoicing, sales and stock records, VAT review and report preparation.</p></details>
+          <details><summary>Can I explore digital receipts and warranties?</summary><p>The <a href="demo.html#consumer-preview">sample purchase wallet</a> lets you open a fictional receipt and warranty. It illustrates the planned consumer experience.</p></details>
+          <details><summary>Is VAT-GO officially connected to Bahrain’s NBR?</summary><p>No. VAT-GO is an independent product concept. It is not an official NBR service, and no government approval or operational NBR integration is claimed.</p></details>
+          <details><summary>Is AI analysis available today?</summary><p>AI-assisted financial and inventory analysis is in development. Anomaly detection is planned. The website illustrates these ideas using sample information.</p></details>
+          <details><summary>How do I try the demo?</summary><p>Open the <a href="demo.html#walkthrough">interactive invoice walkthrough</a>. You can choose a step, go forward or back, or restart the sample transaction.</p></details>
+          <details><summary>How can I contact the team?</summary><p>Email <a href="mailto:info@vatgo.app">info@vatgo.app</a> for business, demo or partnership inquiries.</p></details>
+        </div>
       </div>
     </section>
 
@@ -103,6 +143,7 @@
   <footer class="site-footer" id="site-footer">
     <noscript>
       <div class="wrap fallback-footer">
+        <a class="wordmark" href="index.html" aria-label="VAT-GO home"><img src="assets/images/vat-go-logo.png" width="359" height="278" alt="">VAT-GO</a>
         <p>A connected approach to VAT and financial management, designed for Bahrain.</p>
         <nav id="site-navigation" aria-label="Site navigation" tabindex="-1">
           <a href="index.html">Home</a>
@@ -112,7 +153,8 @@
           <a href="demo.html">Demo</a>
           <a href="contact.html" aria-current="page">Contact Us</a>
         </nav>
-        <p>Email · Coming soon &nbsp; · &nbsp; LinkedIn · Coming soon</p>
+        <p><a href="mailto:info@vatgo.app">info@vatgo.app</a> &nbsp;·&nbsp; <a href="contact.html#team-contact">Team profiles</a></p>
+        <small>© 2026 VAT-GO. All rights reserved.</small>
       </div>
     </noscript>
   </footer>

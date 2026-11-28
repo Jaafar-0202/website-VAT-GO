@@ -38,7 +38,7 @@ a { color: inherit; }
 button { font: inherit; }
 p { text-wrap: pretty; }
 .wrap { width: min(calc(100% - 2 * var(--gutter)), 80rem); margin-inline: auto; }
-section, figure, main { scroll-margin-top: 5.25rem; }
+section, figure, main, .walk-panel { scroll-margin-top: 5.25rem; }
 .icon { width: 1.35em; height: 1.35em; flex: none; vertical-align: middle; }
 
 /* 3. Bootstrap overrides */
@@ -402,6 +402,8 @@ section, figure, main { scroll-margin-top: 5.25rem; }
 .profile-card:nth-child(2) .profile-avatar { color: #c1deff; background: linear-gradient(140deg,#395d84,#18334e); border-color: #dce7f3; }
 .profile-card h3 { margin: 1.15rem 0 .3rem; }
 .profile-card p { color: var(--secondary); }
+.profile-link { display: inline-flex; align-items: center; min-height: 44px; }
+#team-contact h3 { margin-top: 0; }
 @media (hover: hover) and (pointer: fine) {
   .profile-card, .direction-panel { transition: border-color .2s; }
   .profile-card:hover, .direction-panel:hover { border-color: #689c98; }
@@ -542,8 +544,9 @@ section, figure, main { scroll-margin-top: 5.25rem; }
 .inquiry-form { min-width: 0; padding: var(--card-pad); background: white; border: 1px solid var(--soft-line); border-radius: var(--radius); box-shadow: var(--surface-shadow); }
 .inquiry-form h3 { font-size: 1.6rem; }
 .inquiry-form > p, .inquiry-form small { color: var(--secondary); font-size: .94rem; }
-.inquiry-form .delivery-note { margin: .85rem 0; padding: .65rem .85rem; border-left: 3px solid #388679; background: #eaf5f2; color: #244f48; }
-.inquiry-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-block: 1.15rem; }
+#inquiry-status:not(:empty) { margin: .85rem 0 0; padding: .65rem .85rem; border-left: 3px solid #388679; background: #eaf5f2; color: #244f48; overflow-wrap: anywhere; }
+#inquiry-status[data-state="error"] { border-color: #a23236; background: #fcf0ef; color: #922e34; }
+.inquiry-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; min-width: 0; border: 0; padding: 0; margin: 1.15rem 0; }
 .field-wide { grid-column: 1 / -1; }
 .inquiry-fields label { display: block; color: var(--navy); font-weight: 600; margin-bottom: .35rem; }
 .inquiry-fields label span { color: var(--secondary); font-weight: 400; }
@@ -551,8 +554,6 @@ section, figure, main { scroll-margin-top: 5.25rem; }
 .inquiry-fields textarea { display: block; resize: vertical; min-height: 7rem; }
 .inquiry-fields small { display: block; margin-top: .45rem; }
 .inquiry-form button:disabled { opacity: 1; background: #e4eaee; color: #425563; cursor: default; }
-.inquiry-form:not([action][method="post" i]) .delivery-on,
-.inquiry-form[action][method="post" i] .delivery-off,
 .filter-controls[hidden], .walk-selector[hidden], .walk-pager[hidden] { display: none; }
 
 @media (max-width: 850px) {
@@ -566,6 +567,42 @@ section, figure, main { scroll-margin-top: 5.25rem; }
   .walk-record dl > div { display: grid; }
   .filter-controls { gap: .4rem; }
   .filter-controls button { padding-inline: .65rem; }
+}
+
+/* Product comparison, walkthrough progress and native disclosures */
+.showcase { margin-top: 2rem; }
+.showcase-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.showcase-tabs button, .restart-step {
+  min-height: 2.75rem; padding: .55rem 1rem; border: 1px solid var(--soft-line);
+  border-radius: var(--control-radius); background: white; color: var(--navy); font-weight: 550;
+}
+.showcase-tabs button[aria-selected="true"] { color: white; background: var(--navy); border-color: var(--navy); box-shadow: inset 0 -3px var(--teal); }
+.showcase-panel {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 4vw, 4rem); align-items: center;
+  padding: var(--card-pad); background: white; border: 1px solid var(--soft-line); border-radius: var(--radius);
+}
+.showcase-panel + .showcase-panel { margin-top: .8rem; }
+.showcase-panel h3 { font-size: clamp(1.6rem, 2.8vw, 2.75rem); }
+.showcase-panel h3 + p { color: var(--secondary); margin: .85rem 0 1rem; max-width: 46ch; }
+.walk-progress { display: block; width: 100%; height: .45rem; margin-bottom: 1.15rem; accent-color: var(--teal); }
+.walk-total { color: var(--mint); font-size: 1.6rem; font-weight: 600; margin: .65rem 0; }
+.walk-total small { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.restart-step { color: #daefe9; background: transparent; border-color: #426071; }
+.walk-record dd, .walk-total { font-variant-numeric: tabular-nums; }
+.feature-detail { margin-top: .8rem; border-top: 1px solid var(--soft-line); }
+.feature-detail summary, .faq-list summary { padding: .8rem .15rem; color: var(--navy); font-weight: 600; cursor: pointer; }
+.feature-detail[open] .text-link { display: inline-block; margin-top: .5rem; }
+.faq-layout { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: var(--card-pad); }
+.faq-list { background: white; border: 1px solid var(--soft-line); border-radius: var(--radius); padding: .25rem var(--card-pad); }
+.faq-list details + details { border-top: 1px solid var(--soft-line); }
+.faq-list details p { padding-bottom: 1rem; color: var(--secondary); }
+.faq-list a { color: var(--blue); }
+.inquiry-fields [aria-invalid="true"] { border-color: #a23236; }
+.inquiry-fields .field-error { color: #922e34; }
+.showcase-tabs[hidden], .showcase-panel[hidden], .walk-progress[hidden], .field-error[hidden] { display: none; }
+@media (max-width: 767.98px) {
+  .showcase-panel, .faq-layout { grid-template-columns: minmax(0,1fr); }
+  .showcase-tabs button, .restart-step { padding-inline: .65rem; }
 }
 
 /* 9. Footer */
@@ -668,7 +705,13 @@ section, figure, main { scroll-margin-top: 5.25rem; }
 .skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 100; transform: translateY(-160%); background: white; color: var(--ink); padding: .6rem 1rem; border-radius: .3rem; }
 .skip-link:focus { transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms; animation-delay: 0s; transition-duration: .01ms; scroll-behavior: auto; }
+  /* Honor the user's preference even when component rules specify their own durations. */
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
   .solution-card:hover { translate: none; }
-  .btn:hover { transform: none; }
+  .btn:hover, .btn:active { transform: none; }
 }

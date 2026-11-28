@@ -1,0 +1,4 @@
+exclude:
+  - debug.log
+  - README.md
+  - assets/images/vat-go-logo-white-bg.png
