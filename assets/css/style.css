@@ -757,3 +757,31 @@ section, figure, main { scroll-margin-top: 5.25rem; }
   .solution-card:hover, .profile-card:hover { translate: none; }
   .btn:hover, .btn:active { transform: none; }
 }
+
+
+/* Home Hero without conceptual dashboard */
+
+.hero-layout--single {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 430px;
+    align-items: center;
+}
+
+.hero-layout--single .hero-copy {
+    max-width: 850px;
+}
+
+.hero-layout--single .lead-copy {
+    max-width: 650px;
+}
+
+@media (max-width: 767px) {
+    .hero-layout--single {
+        min-height: auto;
+        padding-block: 70px;
+    }
+
+    .hero-layout--single .hero-copy {
+        width: 100%;
+    }
+}
