@@ -393,7 +393,15 @@ section, figure, main, .walk-panel { scroll-margin-top: 5.25rem; }
 .principles dt, .capability-list dt { font-weight: 600; }
 .principles dt { font-size: 1.25rem; }
 .principles dd, .capability-list dd { margin: .3rem 0 0; color: var(--secondary); }
-.profile-card { background: white; border-color: var(--soft-line); box-shadow: var(--surface-shadow); }
+.team-grid { grid-auto-rows: 1fr; }
+.profile-card {
+  display: block; color: inherit; text-decoration: none; cursor: pointer;
+  background: white; border-color: var(--soft-line); box-shadow: var(--surface-shadow);
+}
+.profile-card::after {
+  content: "↗"; display: flex; align-items: center; min-height: 44px; color: var(--blue);
+}
+.profile-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .profile-avatar {
   display: inline-grid; place-items: center; width: 4.5rem; height: 4.5rem; object-fit: cover;
   border-radius: 50%; color: #9cebdc; background: linear-gradient(140deg,#275c64,#102e40);
@@ -402,11 +410,12 @@ section, figure, main, .walk-panel { scroll-margin-top: 5.25rem; }
 .profile-card:nth-child(2) .profile-avatar { color: #c1deff; background: linear-gradient(140deg,#395d84,#18334e); border-color: #dce7f3; }
 .profile-card h3 { margin: 1.15rem 0 .3rem; }
 .profile-card p { color: var(--secondary); }
-.profile-link { display: inline-flex; align-items: center; min-height: 44px; }
 #team-contact h3 { margin-top: 0; }
 @media (hover: hover) and (pointer: fine) {
-  .profile-card, .direction-panel { transition: border-color .2s; }
-  .profile-card:hover, .direction-panel:hover { border-color: #689c98; }
+  .direction-panel { transition: border-color .2s; }
+  .direction-panel:hover { border-color: #689c98; }
+  .profile-card { transition: border-color .18s, translate .18s; }
+  .profile-card:hover { border-color: var(--teal); translate: 0 -2px; }
 }
 
 .experience-stack { display: grid; gap: .85rem; position: relative; isolation: isolate; max-width: 29rem; width: 100%; margin: auto; }
@@ -712,6 +721,6 @@ section, figure, main, .walk-panel { scroll-margin-top: 5.25rem; }
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
-  .solution-card:hover { translate: none; }
+  .solution-card:hover, .profile-card:hover { translate: none; }
   .btn:hover, .btn:active { transform: none; }
 }
