@@ -2,3 +2,6 @@ exclude:
   - debug.log
   - README.md
   - assets/images/vat-go-logo-white-bg.png
+  - assets/images/team/mahmoud.jpg
+  - assets/images/team/jaafar.jpg
+  - assets/images/team/sadiq.jpg

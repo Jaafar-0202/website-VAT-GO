@@ -50,7 +50,7 @@ Home includes the hero and dashboard concept, four value statements, the problem
 
 ### Maintaining the new pages
 
-- Edit names and roles in the `.profile-card` articles in `about.html`. To add an official photo, place it under `assets/images/` and replace the initials span with an image using `class="profile-avatar"`, explicit width and height, and empty alt text when the adjacent heading identifies the person. Add a named profile link only when its destination is verified.
+- Edit the linked team cards in `about.html#team` and `contact.html#team-contact`. Keep the member name and LinkedIn destination in the accessible label. About uses `.profile-card--portrait` with a portrait above each name. When changing a photo, supply a 336px square JPEG for the 112px frame. Keep the image dimensions, lazy loading and empty alt text because the card already identifies the person.
 - Edit product descriptions and capability lists in `solutions.html`. Keep the section IDs `business`, `consumer` and `authority` aligned with the overview links.
 - To use a verified product screenshot, replace the mock interface inside its `.product-study` figure with a responsive image using Bootstrap’s `img-fluid` class. Supply intrinsic dimensions and descriptive alt text, then update the caption to identify the actual screen and prototype status.
 - Shared layouts use `.chapter-split`, `.chapter-pair` and `.chapter-trio`. The pages reuse the existing design tokens, buttons, feature cards, workflow steps and scroll-reveal behavior.
@@ -85,11 +85,11 @@ With JavaScript, the form sends FormData with `Accept: application/json`. It loc
 
 - [x] Six local pages, filterable catalog, guided business walkthrough, consumer record preview and reporting concept.
 - [ ] Review the release diff and commit the approved changes, including `_config.yml`. The Jekyll configuration excludes the development log, this README and the unused white-background logo from the published site. The original artwork stays in the repository.
-- [ ] When launch is approved, select **Settings → Pages → Deploy from a branch**, then `main` and `/(root)`. Check the Pages build and open the HTTPS project URL shown by GitHub. For this repository, the site path is `/website-VAT-GO/`.
+- [x] Confirm the public HTTPS site at `https://vatgo.app` and the project URL. Recheck the published pages after each approved release.
 - [ ] Open each page directly under that path, reload it and check the logo, icons, navigation, Features filters and Demo steps. Check that the excluded log and white-background image return HTTP 404.
 - [ ] Send one owner test and verify actual delivery to `info@vatgo.app` from the public contact page.
 - [ ] Open the three team LinkedIn profiles signed out to confirm public access.
-- [ ] Verify the invoice walkthrough on the public HTTPS site. A future Consumer App prototype is optional for the demo requirement.
+- [x] Verify the invoice walkthrough on the public HTTPS site. A future Consumer App prototype is optional for the demo requirement.
 - [ ] Complete final signed-out, physical-device, cross-browser and assistive-technology checks before submission.
 
 ## Phase 2 verification
@@ -120,7 +120,7 @@ All six pages passed Chrome checks at 320, 375, 768, 1024 and 1440 CSS pixels. A
 
 ## Phase 3.6 release review · November 28, 2026
 
-The official domain is `vatgo.app`. The public .app registration record lists Sav.com, LLC as registrar. The website hostname did not resolve from the test environment. The owner verified receipt at `info@vatgo.app` through Resend. Website form delivery is a separate outstanding requirement.
+The official domain is `vatgo.app`. The public .app registration record lists Sav.com, LLC as registrar. The current review confirmed HTTPS access to all six pages. The owner verified receipt at `info@vatgo.app` through Resend. Website form delivery is a separate outstanding requirement.
 
 All six footers link to the team directory with and without JavaScript. About and Contact list the owner-supplied profiles for [Mahmoud Albaqaali](https://www.linkedin.com/in/mahmood-albaqqali-158798416), [Jaafar Kashkool](https://www.linkedin.com/in/jaafar-kashkool-a0883b1ab) and [S. Sadiq Alkhorjani](https://www.linkedin.com/in/sayed-sadeq-alkhorjani-a13307360).
 
@@ -157,7 +157,7 @@ All six pages passed at 320, 375, 768, 1024 and 1440 CSS pixels in both browsers
 | ID | Requirement | Result | Evidence or remaining action |
 |---|---|---|---|
 | R01 | Professional custom domain | PASS | Registry record for `vatgo.app` lists Sav.com, LLC. |
-| R02 | Public hosting | NOT VERIFIED | Only local HTTP origins were tested successfully. Verify an approved public deployment. |
+| R02 | Public hosting | PASS | All six public HTTPS pages returned 200 with their expected titles. |
 | R03 | Professional domain email | PASS | Owner confirmed receipt through Resend. Exact mailbox links verified in the site. |
 | R04 | Complete Home | PASS | Introduction, solutions, capabilities, demo and contact routes reviewed. |
 | R05 | Complete About | PASS | Story, mission, vision, objectives, values and team are present. |
@@ -174,9 +174,19 @@ All six pages passed at 320, 375, 768, 1024 and 1440 CSS pixels in both browsers
 | R16 | No academic diagrams | PASS | Six public pages and the asset inventory reviewed. Visuals illustrate product workflows. |
 | R17 | Responsive website | PASS | Six pages at five widths in Chrome and Edge. |
 | R18 | Working navigation and buttons | PASS | Local links and supported controls exercised. See Contact form submission for current test coverage and outstanding mailbox verification. |
-| R19 | Public demo accessibility | BLOCKED | After hosting, complete the walkthrough from a signed-out public browser. |
-| R20 | Live submission URL | BLOCKED | Verify that `https://vatgo.app` resolves, serves this release over HTTPS and reaches the demo before submission. |
+| R19 | Public demo accessibility | PASS | Signed-out Chrome completed all four steps and restarted the public walkthrough. |
+| R20 | Live submission URL | PASS | The public Home and Demo URLs worked over HTTPS. The current local refinements await release approval. |
 
+
+### Current review · November 28, 2026
+
+All six pages return HTTP 200 on `https://vatgo.app`. A signed-out Chrome session followed the public feature filters and INV-014 walkthrough, restarted the demo and selected the consumer experience. The six canonical and Open Graph URLs in the local source use the observed HTTPS addresses. Keep navigation and assets relative so a repository-path preview also works.
+
+About uses three 336px JPEG crops rendered in 112px frames. Together they are 51,351 bytes, compared with 460,353 bytes for the full-resolution portraits. The page loads the crops lazily. The original photos stay in `assets/images/team/`. The Jekyll configuration excludes those three originals from the site. There are no application screenshots in the current asset inventory. Product figures remain labeled illustrations until approved, privacy-reviewed screens are supplied.
+
+The Demo selection now updates the URL fragment in place, so reloading or sharing a selected step opens the same panel. Feature disclosures include their feature name in the accessible label. Contact retains the existing Formspree endpoint and native POST. A contradictory or malformed provider response keeps the visitor’s entries for retry.
+
+Chrome at the repository path and Edge at the site root passed at 320, 375, 768, 1024 and 1440px. Checks covered 178 rendered links across six pages, 50 distinct local resource or fragment targets, 124 links with scripts disabled, keyboard controls, accessible names, menu focus return, team cards, reduced motion and console errors. Nine intercepted contact requests exercised both AJAX and native POST. Actual receipt at `info@vatgo.app` remains the owner's end-to-end check.
 
 ## Manual testing checklist
 

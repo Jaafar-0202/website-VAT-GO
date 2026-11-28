@@ -180,12 +180,12 @@
           return;
         }
         const result = await response.json().catch(() => null);
-        const messages = Array.isArray(result?.errors)
-          ? result.errors.map(error => error?.message).filter(Boolean).join(" ")
-          : result?.error;
+        const fieldErrors = Array.isArray(result?.errors) ? result.errors : [];
+        const messages = fieldErrors.map(error => error?.message).filter(Boolean).join(" ") || result?.error;
         if (messages) {
           announce("error", messages);
-        } else if (response.ok && (result?.ok === true || typeof result?.next === "string")) {
+        } else if (response.ok && result?.ok !== false && fieldErrors.length === 0 &&
+                   (result?.ok === true || typeof result?.next === "string")) {
           form.reset();
           announce("success", "Thank you. Your inquiry was submitted.");
         } else {
@@ -202,58 +202,6 @@
     form.addEventListener("input", () => {
       if (status.dataset.state === "success") announce("idle", "");
     });
-  }
-
-  const walkthrough = document.querySelector(".walk-console");
-  if (walkthrough) {
-    const selector = walkthrough.querySelector(".walk-selector");
-    const pager = walkthrough.querySelector(".walk-pager");
-    const choices = selector.querySelectorAll("[data-step]");
-    const panels = walkthrough.querySelectorAll(".walk-panel");
-    const previous = pager.querySelector('[data-move="-1"]');
-    const next = pager.querySelector('[data-move="1"]');
-    const status = document.querySelector("#walk-status");
-    const progress = walkthrough.querySelector(".walk-progress");
-    const restart = pager.querySelector(".restart-step");
-    let current = 0;
-
-    function showStep(index) {
-      current = index;
-      progress.value = index + 1;
-      progress.setAttribute("aria-valuetext", `Step ${index + 1} of ${panels.length}`);
-      restart.setAttribute("aria-disabled", String(index === 0));
-      panels.forEach((panel, position) => { panel.hidden = position !== index; });
-      choices.forEach((button, position) => {
-        if (position === index) button.setAttribute("aria-current", "step");
-        else button.removeAttribute("aria-current");
-      });
-      previous.setAttribute("aria-disabled", String(index === 0));
-      next.setAttribute("aria-disabled", String(index === panels.length - 1));
-      status.textContent = `Step ${index + 1} of ${panels.length}. ${panels[index].querySelector("h3").textContent}.`;
-    }
-
-    choices.forEach((button, index) => button.addEventListener("click", () => showStep(index)));
-    previous.addEventListener("click", () => { if (current > 0) showStep(current - 1); });
-    next.addEventListener("click", () => { if (current < panels.length - 1) showStep(current + 1); });
-    function openLinkedStep() {
-      const index = Array.from(panels).findIndex(panel => "#" + panel.id === location.hash);
-      if (index >= 0) {
-        showStep(index);
-        panels[index].scrollIntoView();
-      }
-    }
-    showStep(0);
-    progress.hidden = false;
-    restart.addEventListener("click", () => {
-      if (current === 0) return;
-      showStep(0);
-      choices[0].focus();
-    });
-    selector.hidden = false;
-    pager.hidden = false;
-    walkthrough.classList.add("walk-ready");
-    openLinkedStep();
-    window.addEventListener("hashchange", openLinkedStep);
   }
 
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
