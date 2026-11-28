@@ -88,7 +88,7 @@ With JavaScript, the form sends FormData with `Accept: application/json`. It loc
 - [ ] When launch is approved, select **Settings → Pages → Deploy from a branch**, then `main` and `/(root)`. Check the Pages build and open the HTTPS project URL shown by GitHub. For this repository, the site path is `/website-VAT-GO/`.
 - [ ] Open each page directly under that path, reload it and check the logo, icons, navigation, Features filters and Demo steps. Check that the excluded log and white-background image return HTTP 404.
 - [ ] Send one owner test and verify actual delivery to `info@vatgo.app` from the public contact page.
-- [ ] Open the two supplied LinkedIn profiles signed out to confirm public access. Add the third profile when its owner supplies a URL.
+- [ ] Open the three team LinkedIn profiles signed out to confirm public access.
 - [ ] Verify the invoice walkthrough on the public HTTPS site. A future Consumer App prototype is optional for the demo requirement.
 - [ ] Complete final signed-out, physical-device, cross-browser and assistive-technology checks before submission.
 
@@ -122,7 +122,7 @@ All six pages passed Chrome checks at 320, 375, 768, 1024 and 1440 CSS pixels. A
 
 The official domain is `vatgo.app`. The public .app registration record lists Sav.com, LLC as registrar. The website hostname did not resolve from the test environment. The owner verified receipt at `info@vatgo.app` through Resend. Website form delivery is a separate outstanding requirement.
 
-The six page footers include the mailbox and a link to the team directory with and without JavaScript. About and Contact use the owner's profile mappings for [Mahmoud Albaqaali](https://www.linkedin.com/in/mahmood-mohammed-158798416) and [Jaafar Kashkool](https://www.linkedin.com/in/jaafar-kashkool-a0883b1ab). LinkedIn returned HTTP 999 to the automated checks. Confirm signed-out access manually. When S. Sadiq Alkhorjani supplies his URL, verify the HTTPS destination, copy the neighboring `profile-link` anchor into his card in `about.html#team` and `contact.html#team-contact`, and set the URL and accessible label to his own. Keep the visible “LinkedIn” label, new-tab target and `noopener noreferrer`. Both footer variants already link to the directory.
+All six footers link to the team directory with and without JavaScript. About and Contact list the owner-supplied profiles for [Mahmoud Albaqaali](https://www.linkedin.com/in/mahmood-albaqqali-158798416), [Jaafar Kashkool](https://www.linkedin.com/in/jaafar-kashkool-a0883b1ab) and [S. Sadiq Alkhorjani](https://www.linkedin.com/in/sayed-sadeq-alkhorjani-a13307360).
 
 ### Link and control inventory
 
@@ -142,11 +142,11 @@ These counts describe the Phase 3.6 site before form activation and include repe
 |---|---|
 | All pages | Skip → main. Both logos → Home. Header and footer page lists → the six named pages. Header CTA → Demo. Footer products → Solutions business, consumer and authority sections. Footer email → official mailbox. Team profiles → Contact directory. Mobile toggle opens the menu and Escape returns focus. With JS off, Menu jumps to the footer navigation. |
 | Home | Hero → Solutions or Demo. About link and closing company CTA → About. Three product cards → corresponding Solutions sections. All features → Features. Product preview → Demo. Closing contact CTA → Contact. |
-| About | Intro → team section. Founder and Developer → respective LinkedIn URLs. Closing CTAs → Solutions and Contact. |
+| About | Intro → team section. All three team members → respective LinkedIn URLs. Closing CTAs → Solutions and Contact. |
 | Solutions | Intro → overview. Audience links → business, consumer and authority sections. Business CTA → feature explorer. Closing CTAs → Demo and Contact. |
 | Features | Intro → explorer. The four category filters show 3, 2, 2 and 3 cards. All Features restores ten. Each card expands. In display order the detail links lead to invoice step 2, the sales dashboard, draft step 4, the business solution, VAT review step 3, AI analysis, the reporting solution, the purchase wallet, the reporting solution and the three-experience showcase. Closing CTAs → Demo and Solutions. |
 | Demo | Intro → experience selector. Three tabs → corresponding preview. Panel links → walkthrough, wallet and reporting solution. Four direct steps, Previous, Next and Restart → selected step, progress and boundary state. Two native disclosures → receipt and warranty. Closing CTAs → Contact and Features. |
-| Contact | Email links in the contact block, form guidance and FAQ → official mailbox. Two profiles → owner-supplied URLs. Eight FAQs expand, with local links to the wallet and walkthrough. Closing CTAs → Features and Demo. Four required fields validate. Inquiry type is optional. The unconfigured form made zero POST requests. |
+| Contact | Email links in the contact block, form guidance and FAQ → official mailbox. Three profiles → owner-supplied URLs. Eight FAQs expand, with local links to the wallet and walkthrough. Closing CTAs → Features and Demo. Four required fields validate. Inquiry type is optional. The unconfigured form made zero POST requests. |
 
 Chrome tested the repository path `/website-VAT-GO/`. Edge tested the HTTP root used by a local static server. Both browsers activated every local anchor instance, including links inside disclosures and inactive tabs. All 50 distinct local URLs and fragments in the enabled-page resource and link check resolved. Email handlers were checked by URI. Actual application launch depends on the visitor's device. Profile destinations and new-tab attributes were checked separately from public access.
 
@@ -169,7 +169,7 @@ All six pages passed at 320, 375, 768, 1024 and 1440 CSS pixels in both browsers
 | R11 | Accessible interactive Demo | PASS | Local keyboard-operated INV-014 walkthrough, progress, restart and readable no-script version. |
 | R12 | Complete Contact page | PASS | Frontend includes official email, form, privacy guidance, team links and FAQs. Delivery is assessed in R13. |
 | R13 | Working contact form | NOT VERIFIED | Endpoint configured and frontend tests passed. Owner verification of actual receipt is pending. |
-| R14 | LinkedIn profile links | PASS | Two exact owner-supplied HTTPS URLs on both pages. Third URL pending. Independent public access unverified. |
+| R14 | LinkedIn profile links | PASS | Three exact owner-supplied HTTPS URLs on both pages. Independent public access unverified. |
 | R15 | Startup-style presentation | PASS | Existing FinTech design, official transparent logo and product status labels reviewed. |
 | R16 | No academic diagrams | PASS | Six public pages and the asset inventory reviewed. Visuals illustrate product workflows. |
 | R17 | Responsive website | PASS | Six pages at five widths in Chrome and Edge. |
