@@ -25,7 +25,7 @@ VAT-GO-Website/
     css/style.css        Shared tokens, layouts, components and breakpoints
     js/main.js           Shared header, footer and interactions
     icons/interface.svg  Local decorative interface icons
-    images/              Branding, portraits and app-public/ display images
+    images/              Branding, portraits and consumer-screens/ display images
   README.md
 ```
 
@@ -67,7 +67,7 @@ The feature filters reveal matching cards. With JavaScript disabled, all ten car
 
 The gallery at `demo.html#app-screens` displays the dashboard, digital warranties, invoices and settings. Each captioned image opens its full-resolution JPEG in the same tab. Browser Back returns to the gallery. Solutions uses the warranties screen beside its product description. The owner confirmed the example transaction records are fictional and cleared for public display.
 
-Public copies in `assets/images/app-public/` preserve the complete screen and mask personal account names. The raw captures in `assets/images/app/` include account names and a separate customer QR/reference image. Jekyll excludes that entire directory. Check that it is absent from any release artifact. These originals are already tracked in Git. A Pages exclusion does not remove them from repository downloads or history. The owner should review their prior exposure and whether the customer reference needs replacement.
+Public copies in `assets/images/consumer-screens/` preserve the complete screen and mask personal account names. The raw captures in `assets/images/app/` include account names and a separate customer QR/reference image. Jekyll excludes that entire directory. Check that it is absent from any release artifact. These originals are already tracked in Git. A Pages exclusion does not remove them from repository downloads or history. The owner should review their prior exposure and whether the customer reference needs replacement.
 
 **Public Figma prototype pending.** The university’s public interactive demonstration requirement remains open. When the owner provides the prototype:
 
