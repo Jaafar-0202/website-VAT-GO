@@ -27,7 +27,6 @@
       </button>
       <div class="collapse navbar-collapse" id="primary-menu">
         <ul class="navbar-nav">${links}</ul>
-        <a class="btn btn-mint nav-demo" href="demo.html">Explore Demo</a>
       </div>
     </nav>`;
 

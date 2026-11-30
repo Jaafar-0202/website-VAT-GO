@@ -32,7 +32,7 @@
     </noscript>
   </header>
   <main id="main" tabindex="-1">
-    <section class="page-intro" aria-labelledby="page-title">
+    <section class="page-intro features-intro" aria-labelledby="page-title">
       <div class="wrap chapter-split chapter-hero">
         <div>
           <p class="eyebrow"><span class="rule"></span>Product features</p>
@@ -40,15 +40,7 @@
           <p class="lead-copy">Discover the connected tools and experiences VAT-GO is developing to simplify financial records, VAT workflows, business visibility, and digital purchases.</p>
           <a class="btn btn-mint" href="#explorer">Explore the features</a>
         </div>
-        <div class="feature-atlas" aria-hidden="true">
-          <div class="atlas-hub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#layers"></use></svg><strong>Feature map</strong></div>
-          <div class="atlas-grid">
-            <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#receipt"></use></svg><span>Financial Management</span></div>
-            <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#pie"></use></svg><span>VAT Management</span></div>
-            <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#spark"></use></svg><span>AI &amp; Analytics</span></div>
-            <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#connect"></use></svg><span>Connected Experiences</span></div>
-          </div>
-        </div>
+        <img class="features-artwork" src="assets/images/features/financial-workspace.png" width="720" height="720" decoding="async" alt="">
       </div>
     </section>
 
@@ -65,10 +57,11 @@
       </div>
     </section>
 
-    <section class="section workflow" id="explorer" aria-labelledby="explorer-title">
+    <section class="section feature-catalog" id="explorer" aria-labelledby="explorer-title">
       <div class="wrap">
-        <p class="eyebrow"><span class="rule"></span>Feature explorer</p>
-        <h2 id="explorer-title">Explore the planned capabilities</h2>
+        <header class="catalog-heading">
+          <h2 id="explorer-title">Explore the planned capabilities</h2>
+        </header>
         <div class="filter-controls" role="group" aria-label="Filter features by category" hidden>
           <button type="button" data-filter="all" aria-controls="feature-results" aria-pressed="true">All Features</button>
           <button type="button" data-filter="finance" aria-controls="feature-results" aria-pressed="false">Financial Management</button>
@@ -77,11 +70,10 @@
           <button type="button" data-filter="connected" aria-controls="feature-results" aria-pressed="false">Connected Experiences</button>
         </div>
         <p id="filter-status" class="result-count" role="status"></p>
-        <div class="row g-3" id="feature-results">
-          <div class="col-12 col-md-6 col-xl-4" data-category="finance">
+        <div class="catalog-grid" id="feature-results">
+          <div data-category="finance">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#receipt"></use></svg></span><span class="status-tag">Planned</span></div>
-              <p class="catalog-category">Financial Management</p>
+              <div class="catalog-meta"><p class="catalog-category">Financial Management</p><span class="status-tag">Planned</span></div>
               <h3>Financial Accounting &amp; Invoicing</h3>
               <p>Keep an invoice with its line items and accounting entry so a sale can be traced back to its source.</p>
               <p class="catalog-audience">For business owners</p>
@@ -90,10 +82,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="finance">
+          <div data-category="finance">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#box"></use></svg></span><span class="status-tag">Planned</span></div>
-              <p class="catalog-category">Financial Management</p>
+              <div class="catalog-meta"><p class="catalog-category">Financial Management</p><span class="status-tag">Planned</span></div>
               <h3>Sales &amp; Inventory Management</h3>
               <p>Link items sold to stock movements to see what remains available for the next order.</p>
               <p class="catalog-audience">For business owners</p>
@@ -102,10 +93,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="finance">
+          <div data-category="finance">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#bars"></use></svg></span><span class="status-tag">Planned</span></div>
-              <p class="catalog-category">Financial Management</p>
+              <div class="catalog-meta"><p class="catalog-category">Financial Management</p><span class="status-tag">Planned</span></div>
               <h3>Dashboards &amp; Reports</h3>
               <p>Move from a sales summary to the records behind it when reviewing performance.</p>
               <p class="catalog-audience">For business owners</p>
@@ -114,10 +104,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="vat">
+          <div data-category="vat">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#doc"></use></svg></span><span class="status-tag">Planned</span></div>
-              <p class="catalog-category">VAT Management</p>
+              <div class="catalog-meta"><p class="catalog-category">VAT Management</p><span class="status-tag">Planned</span></div>
               <h3>VAT Registration &amp; Monitoring</h3>
               <p>Organize registration details and monitor VAT-related entries across a reporting period.</p>
               <p class="catalog-audience">For business owners</p>
@@ -126,10 +115,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="vat">
+          <div data-category="vat">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#pie"></use></svg></span><span class="status-tag">Planned</span></div>
-              <p class="catalog-category">VAT Management</p>
+              <div class="catalog-meta"><p class="catalog-category">VAT Management</p><span class="status-tag">Planned</span></div>
               <h3>Automated Tax Return Preparation</h3>
               <p>Explore how reviewed records could populate a draft for the owner to check before filing.</p>
               <p class="catalog-audience">For business owners</p>
@@ -138,10 +126,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="analysis">
+          <div data-category="analysis">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#chart"></use></svg></span><span class="status-tag">In development</span></div>
-              <p class="catalog-category">AI &amp; Analytics</p>
+              <div class="catalog-meta"><p class="catalog-category">AI &amp; Analytics</p><span class="status-tag">In development</span></div>
               <h3>AI Financial &amp; Inventory Analysis</h3>
               <p>Explore demand and stock patterns to help owners investigate changes in sales.</p>
               <p class="catalog-audience">For business owners</p>
@@ -150,10 +137,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="analysis">
+          <div data-category="analysis">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#spark"></use></svg></span><span class="status-tag">Planned</span></div>
-              <p class="catalog-category">AI &amp; Analytics</p>
+              <div class="catalog-meta"><p class="catalog-category">AI &amp; Analytics</p><span class="status-tag">Planned</span></div>
               <h3>AI Anomaly Detection</h3>
               <p>Explore ways to flag unusual entries for a person to review against source documents.</p>
               <p class="catalog-audience">For owners and reviewers</p>
@@ -162,10 +148,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="connected">
+          <div data-category="connected">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#wallet"></use></svg></span><span class="status-tag">Planned</span></div>
-              <p class="catalog-category">Connected Experiences</p>
+              <div class="catalog-meta"><p class="catalog-category">Connected Experiences</p><span class="status-tag">Planned</span></div>
               <h3>Digital Receipts &amp; Warranty Management</h3>
               <p>Keep proof of purchase and warranty details with the item they describe.</p>
               <p class="catalog-audience">For consumers</p>
@@ -174,10 +159,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="connected">
+          <div data-category="connected">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#bank"></use></svg></span><span class="status-tag">Concept</span></div>
-              <p class="catalog-category">Connected Experiences</p>
+              <div class="catalog-meta"><p class="catalog-category">Connected Experiences</p><span class="status-tag">Concept</span></div>
               <h3>Tax Authority Integration</h3>
               <p>Explore future authorized reporting connections. This is an independent integration concept.</p>
               <p class="catalog-audience">For tax authority-oriented users</p>
@@ -186,10 +170,9 @@
               </details>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-xl-4" data-category="connected">
+          <div data-category="connected">
             <article class="feature catalog-card">
-              <div class="catalog-meta"><span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#connect"></use></svg></span><span class="status-tag">Planned</span></div>
-              <p class="catalog-category">Connected Experiences</p>
+              <div class="catalog-meta"><p class="catalog-category">Connected Experiences</p><span class="status-tag">Planned</span></div>
               <h3>Integrated Business, Consumer &amp; Tax Authority Portals</h3>
               <p>Explore how different views of one transaction could serve an owner, a customer and a reviewer.</p>
               <p class="catalog-audience">For all three audiences</p>

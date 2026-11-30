@@ -19,7 +19,7 @@ VAT-GO-Website/
   about.html             Story, mission, objectives, values and team
   solutions.html         Product experiences, concept previews and workflow
   features.html          Filterable catalog, sample workflow and AI concepts
-  demo.html              Product tabs, Consumer App gallery and prototype status
+  demo.html              Product tabs and Consumer App gallery
   contact.html           Inquiry form, availability and contact channels
   assets/
     css/style.css        Shared tokens, layouts, components and breakpoints
@@ -58,7 +58,7 @@ Home includes the single-column hero, four value statements, the problem and app
 ## Phase 3 delivery
 
 - **Features** groups ten capabilities into financial management, VAT management, intelligent analysis and connected experiences. Visitors can filter the cards by category or restore all ten. The invoice example, AI preview and audience cards explain the intended workflows and development status.
-- **Demo** includes the Business, Consumer and VAT-GO NBR Portal tabs, four full-size gallery links and prototype availability. VAT-GO develops its reporting interface independently.
+- **Demo** includes the Business, Consumer and VAT-GO NBR Portal tabs and four full-size gallery links. VAT-GO develops its reporting interface independently.
 - **Contact** includes inquiry guidance, the four required fields, an optional inquiry type, a privacy note and an explicit delivery status. Native HTML validation handles missing fields and malformed email addresses.
 
 The feature filters reveal matching cards. With JavaScript disabled, all ten cards and all three Demo product descriptions remain readable. The fictional invoice walkthrough and purchase wallet have been retired.
@@ -72,7 +72,7 @@ Public copies in `assets/images/app-public/` preserve the complete screen and ma
 **Public Figma prototype pending.** The university’s public interactive demonstration requirement remains open. When the owner provides the prototype:
 
 1. Open the Figma presentation link signed out and complete its intended flow on desktop and mobile.
-2. In `demo.html#prototype`, replace the HTML comment with an **Open Interactive Prototype** anchor using the verified URL, `class="btn btn-mint"`, `target="_blank"` and `rel="noopener noreferrer"`. Update the availability copy in Demo and Contact.
+2. Add an **Open Interactive Prototype** link to `demo.html` using the verified URL, `class="btn btn-mint"`, `target="_blank"` and `rel="noopener noreferrer"`.
 3. For an optional embed, copy the official embed URL from Figma’s sharing dialog. Give the iframe a descriptive title, lazy loading and a responsive wrapper with a reserved aspect ratio. Keep the external link available beside it.
 4. Verify keyboard access and signed-out access from the published site before marking the demonstration complete.
 
@@ -129,7 +129,7 @@ All six footers link to the team directory with and without JavaScript. About an
 
 ### Navigation
 
-Home links to the product pages. The shared footer includes the official mailbox and the Contact team directory. Features and the Contact FAQ link directly to the Consumer App gallery. The Solutions gallery link opens the same four screens. The Contact prototype link resolves to the availability section. The mobile menu supports Escape and returns keyboard focus to its toggle.
+Home links to the product pages. The shared footer includes the official mailbox and the Contact team directory. Features and the Contact FAQ link directly to the Consumer App gallery. The Solutions gallery link opens the same four screens. The mobile menu supports Escape and returns keyboard focus to its toggle.
 
 ### Submission requirements
 
