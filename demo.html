@@ -5,11 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-    content="See four screens from the VAT-GO Consumer App and compare three product experiences.">
+    content="Compare the VAT-GO Business Owner Portal, Consumer App and VAT reporting experiences.">
   <title>Demo | VAT-GO</title>
   <meta property="og:title" content="Demo | VAT-GO">
   <meta property="og:description"
-    content="See four screens from the VAT-GO Consumer App and compare three product experiences.">
+    content="Compare the VAT-GO Business Owner Portal, Consumer App and VAT reporting experiences.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vatgo.app/demo.html">
   <link rel="canonical" href="https://vatgo.app/demo.html">
@@ -41,21 +41,32 @@
     </noscript>
   </header>
   <main id="main" tabindex="-1">
-    <section class="page-intro" aria-labelledby="page-title">
-      <div class="wrap chapter-hero">
+    <section class="page-intro demo-intro" aria-labelledby="page-title">
+      <div class="wrap chapter-split chapter-hero">
         <div>
           <p class="eyebrow"><span class="rule"></span>Product experience</p>
           <h1 id="page-title">Experience the <span>VAT-GO Vision</span></h1>
           <p class="lead-copy">Explore the Consumer App screens and compare the business, consumer and VAT reporting experiences.</p>
-          <a class="btn btn-mint" href="#experiences">Choose an experience</a>
+          <div class="actions">
+            <a class="btn btn-mint" href="#experiences">Choose an experience</a>
+          </div>
+        </div>
+        <div class="demo-preview" aria-hidden="true">
+          <div class="app-frame">
+            <img src="assets/images/consumer-screens/invoices-overview.jpg" width="992" height="2048" decoding="async" alt="">
+          </div>
+          <div class="app-frame">
+            <img src="assets/images/consumer-screens/appearance-language.jpg" width="945" height="2048" decoding="async" alt="">
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section paper" id="experiences" aria-labelledby="experiences-title">
       <div class="wrap">
-        <p class="eyebrow"><span class="rule"></span>Experience selection</p>
-        <h2 id="experiences-title">Choose your view</h2>
+        <header class="demo-heading">
+          <h2 id="experiences-title">Choose your view</h2>
+        </header>
         <div class="showcase" id="product-showcase">
           <div class="showcase-tabs" role="tablist" aria-label="Product experiences" hidden>
             <button type="button" role="tab" id="tab-business" aria-controls="view-business">Business</button>
@@ -83,18 +94,25 @@
               <figcaption>Conceptual business preview · Illustrative records</figcaption>
             </figure>
           </article>
-          <article class="showcase-panel showcase-panel--text" id="view-consumer">
+          <article class="showcase-panel" id="view-consumer">
             <div>
               <p class="eyebrow">For consumers</p>
               <h3>Consumer Mobile Application</h3>
               <p>See how the Consumer App organizes invoices and shows warranty coverage for individual purchases.</p>
-              <a class="text-link" href="#app-screens">See the Consumer App screens</a>
+              <a class="text-link" href="assets/images/consumer-screens/digital-warranties.jpg">View the warranty screen at full size</a>
             </div>
+            <figure class="product-study demo-consumer-preview">
+              <div class="app-frame">
+                <img src="assets/images/consumer-screens/digital-warranties.jpg" width="945" height="2048" loading="lazy" decoding="async"
+                  alt="Digital Warranties screen showing active coverage, purchase dates and expiry dates.">
+              </div>
+              <figcaption>Digital warranties · Consumer App preview</figcaption>
+            </figure>
           </article>
 
           <article class="showcase-panel" id="view-authority">
             <div>
-              <p class="eyebrow">NBR PORTAL EXPERIENCE</p>
+              <p class="eyebrow">For VAT reporting reviewers</p>
 
               <h3>VAT-GO NBR Portal</h3>
 
@@ -147,40 +165,6 @@
       </div>
     </section>
 
-    <section class="section workflow" id="app-screens" aria-labelledby="app-screens-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="rule"></span>Consumer Mobile App</p>
-        <h2 id="app-screens-title">Inside the app</h2>
-        <p class="section-intro">Four screenshots from the VAT-GO Consumer App show how buyers review purchases and set
-          their preferences. Select a screen to view it at full size.</p>
-        <div class="app-gallery">
-          <figure>
-            <a class="app-frame" href="assets/images/consumer-screens/consumer-dashboard.jpg" aria-label="View consumer dashboard at full size"><img src="assets/images/consumer-screens/consumer-dashboard.jpg" width="945" height="2048"
-                loading="lazy" decoding="async"
-                alt="Dashboard with the estimated VAT due and a progress bar for the current quarter."></a>
-            <figcaption>Consumer dashboard</figcaption>
-          </figure>
-          <figure>
-            <a class="app-frame" href="assets/images/consumer-screens/digital-warranties.jpg" aria-label="View digital warranties at full size"><img src="assets/images/consumer-screens/digital-warranties.jpg" width="945" height="2048"
-                loading="lazy" decoding="async"
-                alt="Digital Warranties lists covered items with purchase dates, expiry dates and active status."></a>
-            <figcaption>Digital warranties</figcaption>
-          </figure>
-          <figure>
-            <a class="app-frame" href="assets/images/consumer-screens/invoices-overview.jpg" aria-label="View invoices overview at full size"><img src="assets/images/consumer-screens/invoices-overview.jpg" width="992" height="2048"
-                loading="lazy" decoding="async"
-                alt="Recent invoices with amounts and payment status beneath the quick actions."></a>
-            <figcaption>Invoices overview</figcaption>
-          </figure>
-          <figure>
-            <a class="app-frame" href="assets/images/consumer-screens/appearance-language.jpg" aria-label="View appearance and language at full size"><img src="assets/images/consumer-screens/appearance-language.jpg" width="945" height="2048"
-                loading="lazy" decoding="async"
-                alt="Settings with system appearance selected and English and Arabic language options."></a>
-            <figcaption>Appearance and language</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
   </main>
   <footer class="site-footer" id="site-footer">
     <noscript>

@@ -177,14 +177,38 @@ main {
 }
 
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .5rem .85rem;
+  border: 1px solid var(--link-border, #c6dfde);
+  border-radius: var(--control-radius);
+  background: var(--link-surface, #edf7f6);
+  color: var(--link-ink, #125855);
+  font-size: .925rem;
   font-weight: 600;
-  color: var(--blue);
-  text-decoration-thickness: 1px;
-  text-underline-offset: .3em;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color .18s, border-color .18s;
+}
+
+.text-link::after {
+  content: "";
+  flex: none;
+  width: .4rem;
+  height: .4rem;
+  margin-inline-end: .12rem;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
 }
 
 .text-link:hover {
-  text-decoration-thickness: 2px;
+  background: var(--link-hover, #dcefee);
+  border-color: var(--link-hover-border, #8dbdb9);
 }
 
 .eyebrow {
@@ -593,7 +617,6 @@ main {
 }
 
 .problem-copy .text-link {
-  display: inline-block;
   margin-top: 1rem;
 }
 
@@ -869,8 +892,12 @@ main {
 }
 
 .card-copy .text-link {
+  --link-ink: var(--mint);
+  --link-border: #426c73;
+  --link-surface: #173842;
+  --link-hover: #214b54;
+  --link-hover-border: #69a6a5;
   margin-top: auto;
-  color: var(--mint);
 }
 
 .feature {
@@ -1023,6 +1050,10 @@ main {
 
 .editorial-copy .btn {
   margin-top: 1.2rem;
+}
+
+.editorial-copy > .text-link {
+  margin-top: .85rem;
 }
 
 .chapter-cta {
@@ -1437,9 +1468,12 @@ main {
   margin-top: .4rem;
 }
 
+.audience-card h3 + p {
+  margin-bottom: 1rem;
+}
+
 .audience-card .text-link {
   margin-top: auto;
-  padding-top: 1rem;
 }
 
 .capability-list {
@@ -1772,26 +1806,44 @@ main {
   }
 }
 
-/* App gallery and contact form */
-.app-gallery {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2vw, 2rem);
+/* Demo */
+.demo-intro {
+  background: radial-gradient(ellipse at 77% 64%, #164650 0, transparent 46%),
+    linear-gradient(125deg, var(--ink) 28%, var(--navy));
+}
+
+.demo-intro .actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.demo-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.55rem, 2vw, 1.4rem);
+  width: min(100%, 27rem);
+  margin-inline: auto;
+}
+
+.demo-preview .app-frame {
+  width: min(45%, 10.5rem);
+  padding: .25rem;
+  border-color: #68939c;
+  box-shadow: 0 1rem 2.25rem #04101b80;
+}
+
+.demo-preview .app-frame + .app-frame {
+  width: min(40%, 9rem);
   margin-top: 2rem;
 }
 
-.app-gallery figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin: 0;
+.demo-heading {
+  text-align: center;
 }
 
-.app-gallery figcaption {
-  margin-top: auto;
-  font-weight: 600;
-  text-align: center;
+.demo-consumer-preview .app-frame {
+  width: min(100%, 8rem);
 }
 
 .app-frame {
@@ -1804,8 +1856,6 @@ main {
   box-shadow: 0 .55rem 1.5rem #071b3024;
 }
 
-.app-gallery .app-frame { cursor: zoom-in; }
-
 .app-frame img {
   display: block;
   width: 100%;
@@ -1813,18 +1863,7 @@ main {
   border-radius: 1.08rem;
 }
 
-@media (max-width: 950px) {
-  .app-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 550px) {
-  .app-gallery {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* Contact form and directory */
 .contact-heading h1 {
   font-size: clamp(3rem, 6vw, 5.8rem);
 }
@@ -2073,8 +2112,9 @@ main {
 .showcase-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem;
-  margin-bottom: .8rem;
+  justify-content: center;
+  gap: .45rem;
+  margin-bottom: 1.25rem;
 }
 
 .showcase-tabs button {
@@ -2096,22 +2136,18 @@ main {
 
 .showcase-panel {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1rem, 4vw, 4rem);
   align-items: center;
   padding: var(--card-pad);
   background: white;
   border: 1px solid var(--soft-line);
   border-radius: var(--radius);
+  box-shadow: var(--surface-shadow);
 }
 
 .showcase-panel+.showcase-panel {
   margin-top: .8rem;
-}
-
-.showcase-panel--text > div {
-  grid-column: 1 / -1;
-  max-width: 58ch;
 }
 
 .showcase-panel h3 {
@@ -2138,7 +2174,6 @@ main {
 }
 
 .feature-detail[open] .text-link {
-  display: inline-block;
   margin-top: .5rem;
 }
 

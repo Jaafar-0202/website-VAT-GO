@@ -19,7 +19,7 @@ VAT-GO-Website/
   about.html             Story, mission, objectives, values and team
   solutions.html         Product experiences, concept previews and workflow
   features.html          Filterable catalog, sample workflow and AI concepts
-  demo.html              Product tabs and Consumer App gallery
+  demo.html              Product tabs and Consumer App previews
   contact.html           Inquiry form, availability and contact channels
   assets/
     css/style.css        Shared tokens, layouts, components and breakpoints
@@ -29,7 +29,7 @@ VAT-GO-Website/
   README.md
 ```
 
-Pages use semantic HTML5, CSS3, Bootstrap’s responsive navbar and grid, and vanilla JavaScript. Page content and gallery links work without JavaScript. The shared script progressively enhances navigation, tabs, category filtering and contact submission.
+Pages use semantic HTML5, CSS3, Bootstrap’s responsive navbar and grid, and vanilla JavaScript. Page content and image links work without JavaScript. The shared script progressively enhances navigation, tabs, category filtering and contact submission.
 
 ## Edit the site
 
@@ -52,20 +52,20 @@ Home includes the single-column hero, four value statements, the problem and app
 
 - Edit the linked team cards in `about.html#team` and `contact.html#team-contact`. Keep the member name and LinkedIn destination in the accessible label. About uses `.profile-card--portrait` with a portrait above each name. When changing a photo, supply a 336px square JPEG for the responsive circular frame (up to 112px). Keep the image dimensions, lazy loading and empty alt text because the card already identifies the person.
 - Edit product descriptions and capability lists in `solutions.html`. Keep the section IDs `business`, `consumer` and `authority` aligned with the overview links.
-- Use the same public Digital Warranties image on Solutions and in the Demo gallery. Keep each source image’s intrinsic dimensions in the markup.
+- Use the same public Digital Warranties image on Solutions and in the Demo consumer tab. Keep each source image’s intrinsic dimensions in the markup.
 - Shared layouts use `.chapter-split`, `.chapter-pair` and `.chapter-trio`. The pages reuse the existing design tokens, buttons, feature cards, workflow steps and scroll-reveal behavior.
 
 ## Phase 3 delivery
 
 - **Features** groups ten capabilities into financial management, VAT management, intelligent analysis and connected experiences. Visitors can filter the cards by category or restore all ten. The invoice example, AI preview and audience cards explain the intended workflows and development status.
-- **Demo** includes the Business, Consumer and VAT-GO NBR Portal tabs and four full-size gallery links. VAT-GO develops its reporting interface independently.
+- **Demo** includes the Business, Consumer and VAT-GO NBR Portal tabs and Consumer App previews. VAT-GO develops its reporting interface independently.
 - **Contact** includes inquiry guidance, the four required fields, an optional inquiry type, a privacy note and an explicit delivery status. Native HTML validation handles missing fields and malformed email addresses.
 
 The feature filters reveal matching cards. With JavaScript disabled, all ten cards and all three Demo product descriptions remain readable. The fictional invoice walkthrough and purchase wallet have been retired.
 
 ### Consumer screenshots and Figma prototype
 
-The gallery at `demo.html#app-screens` displays the dashboard, digital warranties, invoices and settings. Each captioned image opens its full-resolution JPEG in the same tab. Browser Back returns to the gallery. Solutions uses the warranties screen beside its product description. The owner confirmed the example transaction records are fictional and cleared for public display.
+The Demo introduction shows the invoices overview and settings. The Consumer tab and Solutions show Digital Warranties with a link to the full-size image. The owner confirmed the example transaction records are fictional and cleared for public display.
 
 Public copies in `assets/images/consumer-screens/` preserve the complete screen and mask personal account names. The raw captures in `assets/images/app/` include account names and a separate customer QR/reference image. Jekyll excludes that entire directory. Check that it is absent from any release artifact. These originals are already tracked in Git. A Pages exclusion does not remove them from repository downloads or history. The owner should review their prior exposure and whether the customer reference needs replacement.
 
@@ -91,7 +91,7 @@ With JavaScript, the form sends FormData with `Accept: application/json`. It loc
 - [x] Six local pages, filterable catalog, three product tabs, Consumer App screens and independent reporting preview.
 - [ ] Review the release diff and commit the approved changes, including `_config.yml`. The Jekyll configuration excludes the development log, this README and the unused white-background logo from the published site. The original artwork stays in the repository.
 - [x] Confirm the public HTTPS site at `https://vatgo.app` and the project URL. Recheck the published pages after each approved release.
-- [ ] Open each page directly under that path, reload it and check the logo, icons, navigation, Features filters, Demo tabs and full-size screen links. Check that the excluded log and white-background image return HTTP 404.
+- [ ] Open each page directly under that path, reload it and check the logo, icons, navigation, Features filters, Demo tabs and the full-size warranty image. Check that the excluded log and white-background image return HTTP 404.
 - [ ] Send one owner test and verify actual delivery to `info@vatgo.app` from the public contact page.
 - [ ] Open the three team LinkedIn profiles signed out to confirm public access.
 - [ ] Configure the public Figma prototype and verify signed-out access to the intended flow.
@@ -129,7 +129,7 @@ All six footers link to the team directory with and without JavaScript. About an
 
 ### Navigation
 
-Home links to the product pages. The shared footer includes the official mailbox and the Contact team directory. Features and the Contact FAQ link directly to the Consumer App gallery. The Solutions gallery link opens the same four screens. The mobile menu supports Escape and returns keyboard focus to its toggle.
+Home links to the product pages. The shared footer includes the official mailbox and the Contact team directory. Features and the Contact FAQ link to the Consumer App overview on Solutions. The mobile menu supports Escape and returns keyboard focus to its toggle.
 
 ### Submission requirements
 
